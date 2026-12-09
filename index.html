@@ -3,11 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Bolos Arcade</title>
-  <link id="icono-web" rel="icon">
-<script>
-  const ns = "http" + "://www.w3.org/2000/svg";
-  document.getElementById("icono-web").href = `data:image/svg+xml,<svg xmlns='${ns}' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎳</text></svg>`;
-</script>
+<link id="favicon" rel="icon" type="image/png">
 <style>
   body { background:#1a1a2e; color:#fff; font-family:sans-serif; display:flex; flex-direction:column; align-items:center; margin:0; padding:15px; user-select:none; }
   .top { display:flex; justify-content:space-between; align-items:center; width:360px; margin-bottom:10px; }
@@ -17,7 +13,7 @@
   #v11 { display:flex; gap:8px; background:#0f3460; padding:6px 12px; border-radius:8px; margin-bottom:10px; align-items:center; font-size:14px; }
   .b-btn { border:2px solid transparent; padding:4px 8px; }
   .b-btn.on { border-color:#fff; }
-  canvas { background:#d4a373; border:8px solid #5c3a21; border-radius:12px; touch-action:none; }
+  canvas#c { background:#d4a373; border:8px solid #5c3a21; border-radius:12px; touch-action:none; }
   .info { text-align:center; margin-top:10px; color:#a2a8d3; font-size:14px; }
 </style>
 </head>
@@ -56,6 +52,19 @@
 </div>
 
 <script>
+// Generar ícono de pestaña (Favicon) desde un Canvas
+(function crearIcono() {
+  const icv = document.createElement('canvas');
+  icv.width = 64;
+  icv.height = 64;
+  const ictx = icv.getContext('2d');
+  ictx.font = '54px serif';
+  ictx.textAlign = 'center';
+  ictx.textBaseline = 'middle';
+  ictx.fillText('🎳', 32, 36);
+  document.getElementById('favicon').href = icv.toDataURL('image/png');
+})();
+
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 let ver = "1.1", tipo = "c", pts = 0, r = 1, t = 1, caidos = 0, wait = false, drag = false;
 let p0 = {x:0,y:0}, p1 = {x:0,y:0}, bolos = [];
@@ -195,4 +204,5 @@ initBolos(); loop();
 </script>
 </body>
 </html>
+
 
