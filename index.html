@@ -9,10 +9,10 @@
   *{box-sizing:border-box}
   body{background:#1a1a2e;color:#fff;font-family:sans-serif;margin:0;padding:15px;user-select:none;display:flex;justify-content:center}
   .layout{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;justify-content:center;max-width:680px;width:100%}
-  .side{width:250px;background:#16213e;border:2px solid #0f3460;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:12px}
+  .side{width:255px;background:#16213e;border:2px solid #0f3460;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:12px}
   .box{background:#1a1a2e;padding:10px;border-radius:8px;border:1px solid #0f3460}
-  .box h3{margin:0 0 8px 0;font-size:14px;color:#e94560;border-bottom:1px solid #0f3460;padding-bottom:4px}
-  input{width:100%;padding:7px;border-radius:6px;border:1px solid #e94560;background:#16213e;color:#fff;margin-bottom:8px;font-size:13px}
+  .box h3{margin:0 0 8px 0;font-size:14px;color:#e94560;border-bottom:1px solid #0f3460;padding-bottom:4px;display:flex;justify-content:space-between;align-items:center}
+  input{width:100%;padding:7px;border-radius:6px;border:1px solid #e94560;background:#16213e;color:#fff;margin-bottom:7px;font-size:13px}
   .avs{display:flex;gap:5px;margin-bottom:8px;justify-content:space-between}
   .av{background:#16213e;border:2px solid transparent;border-radius:6px;font-size:16px;padding:3px 7px;cursor:pointer}
   .av.on{border-color:#e94560;background:#0f3460}
@@ -23,8 +23,9 @@
   .st b{display:block;font-size:15px}
   .st span{font-size:10px;color:#a2a8d3}
   .rk{list-style:none;padding:0;margin:0;max-height:190px;overflow-y:auto}
-  .rk li{display:flex;justify-content:space-between;padding:5px 4px;border-bottom:1px solid #0f3460;font-size:12px}
+  .rk li{display:flex;justify-content:space-between;align-items:center;padding:5px 4px;border-bottom:1px solid #0f3460;font-size:12px}
   .rk li:last-child{border:none}
+  .del-btn{background:#9b2226;color:#fff;border:none;border-radius:4px;padding:2px 6px;font-size:10px;cursor:pointer;margin-left:6px}
   .game{display:flex;flex-direction:column;align-items:center}
   .top{display:flex;justify-content:space-between;align-items:center;width:350px;margin-bottom:8px}
   h1{margin:0;color:#e94560;font-size:21px}
@@ -41,17 +42,19 @@
 <div class="layout">
   <aside class="side" id="side12">
     <div class="box">
-      <h3>👤 Perfil de Jugador</h3>
+      <h3>👤 Cuenta de Jugador</h3>
       <div id="f-prof">
-        <input type="text" id="in-nom" placeholder="Tu apodo..." maxlength="14">
-        <div class="avs">
+        <input type="text" id="in-nom" placeholder="Tu apodo único..." maxlength="14">
+        <input type="password" id="in-pass" placeholder="Tu contraseña..." maxlength="20">
+        <div class="avs" id="av-box">
           <button type="button" class="av on" onclick="setAv('🎳',this)">🎳</button>
           <button type="button" class="av" onclick="setAv('😎',this)">😎</button>
           <button type="button" class="av" onclick="setAv('🔥',this)">🔥</button>
           <button type="button" class="av" onclick="setAv('🦊',this)">🦊</button>
           <button type="button" class="av" onclick="setAv('👑',this)">👑</button>
         </div>
-        <button class="btn-w" onclick="saveProf()">Entrar / Crear Perfil</button>
+        <button class="btn-w" id="btn-auth" onclick="saveProf()">Crear Cuenta Única</button>
+        <p id="auth-hint" style="font-size:10px;color:#8d99ae;margin:5px 0 0 0;text-align:center">Solo se permite 1 perfil por jugador.</p>
       </div>
       <div id="v-prof" style="display:none">
         <div style="display:flex;align-items:center;gap:8px;font-weight:bold">
@@ -63,11 +66,11 @@
           <div class="st"><b id="s-st">0</b><span>Strikes</span></div>
           <div class="st"><b id="s-pr">0</b><span>Promedio</span></div>
         </div>
-        <button class="btn-w btn-s" onclick="logout()">Cambiar cuenta</button>
+        <button class="btn-w btn-s" onclick="logout()">Cerrar sesión</button>
       </div>
     </div>
     <div class="box">
-      <h3>🏆 Ranking</h3>
+      <h3><span><span id="secreto-trofeo" style="cursor:default">🏆</span> Ranking</span> <span id="adm-tag" style="display:none;font-size:10px;background:#e94560;color:#fff;padding:2px 5px;border-radius:4px;cursor:pointer" onclick="salirAdmin()" title="Clic para salir">DUEÑO ✕</span></h3>
       <ul class="rk" id="rk-list"></ul>
     </div>
   </aside>
@@ -87,7 +90,7 @@
     <div class="info">
       <p id="msg">Arrastra hacia arriba para lanzar.</p>
       <button style="background:#e94560" onclick="resetAll()">Reiniciar</button>
-      <p id="notas" style="font-size:11px;color:#8d99ae">v1.2: Perfiles, Estadísticas y Ranking lateral.</p>
+      <p id="notas" style="font-size:11px;color:#8d99ae">v1.2: Perfil único con contraseña y Ranking.</p>
     </div>
   </main>
 </div>
@@ -95,30 +98,120 @@
 <script>
 (function(){const ic=document.createElement('canvas');ic.width=64;ic.height=64;const x=ic.getContext('2d');x.font='54px serif';x.textAlign='center';x.textBaseline='middle';x.fillText('🎳',32,36);document.getElementById('favicon').href=ic.toDataURL()})();
 
-let avSel='🎳', actUser=null, db=JSON.parse(localStorage.getItem('bolos_db'))||{};
-function setAv(a,b){avSel=a;document.querySelectorAll('.av').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
-function saveProf(){
-  const n=document.getElementById('in-nom').value.trim();
-  if(!n)return alert("Escribe un apodo.");
-  if(!db[n])db[n]={n,av:avSel,pj:0,rc:0,st:0,tot:0}; else db[n].av=avSel;
-  actUser=n;localStorage.setItem('bolos_u',n);saveDB();updProf();
+const HASH_ADMIN = "12618e6aa21c92455df86ca891c57bb21dc620042e6c80854cec28d7ffe91036";
+let isAdmin = false, clicsTrofeo = 0, timerTrofeo = null;
+let avSel='🎳', actUser=null, db=JSON.parse(localStorage.getItem('bolos_db_v12'))||{};
+
+async function cifrarTexto(texto) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
 }
-function logout(){actUser=null;localStorage.removeItem('bolos_u');document.getElementById('f-prof').style.display='block';document.getElementById('v-prof').style.display='none';document.getElementById('in-nom').value=''}
-function saveDB(){localStorage.setItem('bolos_db',JSON.stringify(db));renderRk()}
+
+document.getElementById('secreto-trofeo').addEventListener('click', async () => {
+  clicsTrofeo++;
+  clearTimeout(timerTrofeo);
+  timerTrofeo = setTimeout(() => { clicsTrofeo = 0; }, 800);
+  if (clicsTrofeo === 3) {
+    clicsTrofeo = 0;
+    if (isAdmin) return salirAdmin();
+    const clave = prompt("Acceso restringido:");
+    if (!clave) return;
+    const hashIngresado = await cifrarTexto(clave);
+    if (hashIngresado === HASH_ADMIN) {
+      isAdmin = true;
+      document.getElementById('adm-tag').style.display = 'inline';
+      renderRk();
+    } else {
+      alert("Clave incorrecta.");
+    }
+  }
+});
+
+function salirAdmin() {
+  isAdmin = false;
+  document.getElementById('adm-tag').style.display = 'none';
+  renderRk();
+}
+
+function setAv(a,b){avSel=a;document.querySelectorAll('.av').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+
+function revisarLimitePerfil(){
+  const yaExiste = localStorage.getItem('bolos_creado_v12');
+  const btn = document.getElementById('btn-auth');
+  const hint = document.getElementById('auth-hint');
+  const avBox = document.getElementById('av-box');
+  if(yaExiste && db[yaExiste]){
+    btn.innerText = "Iniciar Sesión";
+    hint.innerText = "Cuenta registrada (" + yaExiste + "). Ingresa tu clave.";
+    avBox.style.display = "none";
+  } else {
+    btn.innerText = "Crear Cuenta Única";
+    hint.innerText = "Solo se permite 1 perfil por jugador.";
+    avBox.style.display = "flex";
+  }
+}
+
+async function saveProf(){
+  const n=document.getElementById('in-nom').value.trim();
+  const pw=document.getElementById('in-pass').value.trim();
+  if(!n || !pw) return alert("Escribe un apodo y una contraseña.");
+  const pwHash = await cifrarTexto(pw);
+  const yaExiste = localStorage.getItem('bolos_creado_v12');
+  if(db[n]){
+    if(db[n].pw !== pwHash) return alert("❌ Contraseña incorrecta.");
+    actUser=n;
+  } else {
+    if(yaExiste && db[yaExiste] && !isAdmin){
+      return alert("⛔ Ya existe un perfil único (" + yaExiste + "). No puedes crear otro.");
+    }
+    db[n]={n, pw: pwHash, av:avSel, pj:0, rc:0, st:0, tot:0};
+    localStorage.setItem('bolos_creado_v12', n);
+    actUser=n;
+    alert("✅ Perfil único creado con éxito.");
+  }
+  localStorage.setItem('bolos_u_v12',n); saveDB(); updProf();
+}
+function logout(){
+  actUser=null; localStorage.removeItem('bolos_u_v12');
+  document.getElementById('f-prof').style.display='block';
+  document.getElementById('v-prof').style.display='none';
+  document.getElementById('in-nom').value='';
+  document.getElementById('in-pass').value='';
+  revisarLimitePerfil();
+}
+
+function borrarPerfil(nombre){
+  if(!isAdmin) return;
+  if(confirm("¿Eliminar definitivamente el perfil de " + nombre + "?")){
+    delete db[nombre];
+    if(localStorage.getItem('bolos_creado_v12') === nombre){
+      localStorage.removeItem('bolos_creado_v12');
+    }
+    if(actUser === nombre) logout();
+    saveDB();
+    revisarLimitePerfil();
+  }
+}
+
+function saveDB(){localStorage.setItem('bolos_db_v12',JSON.stringify(db));renderRk()}
+
 function updProf(){
-  const s=localStorage.getItem('bolos_u');if(s&&db[s])actUser=s;
+  const s=localStorage.getItem('bolos_u_v12');if(s&&db[s])actUser=s;
   if(actUser&&db[actUser]){
     const j=db[actUser];
     document.getElementById('f-prof').style.display='none';document.getElementById('v-prof').style.display='block';
     document.getElementById('p-av').innerText=j.av;document.getElementById('p-nm').innerText=j.n;
     document.getElementById('s-pj').innerText=j.pj;document.getElementById('s-rc').innerText=j.rc;
     document.getElementById('s-st').innerText=j.st;document.getElementById('s-pr').innerText=j.pj?Math.round(j.tot/j.pj):0;
+  } else {
+    revisarLimitePerfil();
   }
   renderRk();
 }
+
 function renderRk(){
   const l=document.getElementById('rk-list'),arr=Object.values(db).sort((a,b)=>b.rc-a.rc);
-  l.innerHTML=arr.length?arr.map((j,i)=>`<li><span><b style="color:#e94560">#${i+1}</b> ${j.av} ${j.n}</span><b style="color:#2a9d8f">${j.rc} pts</b></li>`).join(''):'<li style="color:#8d99ae;justify-content:center">Sin récords aún</li>';
+  l.innerHTML=arr.length?arr.map((j,i)=>`<li><span><b style="color:#e94560">#${i+1}</b> ${j.av} ${j.n}</span><span><b style="color:#2a9d8f">${j.rc} pts</b>${isAdmin?`<button class="del-btn" onclick="borrarPerfil('${j.n}')">X</button>`:''}</span></li>`).join(''):'<li style="color:#8d99ae;justify-content:center">Sin récords aún</li>';
 }
 
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
@@ -130,7 +223,8 @@ function setVer(){
   ver=document.getElementById('ver').value;
   document.getElementById('side12').style.display=ver==="1.2"?"flex":"none";
   document.getElementById('v11').style.display=ver==="1.0"?"none":"flex";
-  document.getElementById('notas').innerText=ver==="1.0"?"v1.0: Clásica.":ver==="1.1"?"v1.1: Bolas y táctil.":"v1.2: Perfiles, Estadísticas y Ranking lateral.";
+  const txt={"1.0":"v1.0: Clásica.","1.1":"v1.1: Bolas y táctil.","1.2":"v1.2: Perfil único con contraseña y Ranking."};
+  document.getElementById('notas').innerText=txt[ver];
   if(ver==="1.0")tipo="c";resetAll();
 }
 function setBola(k,el){if(!b.go){tipo=k;document.querySelectorAll('.b-btn').forEach(x=>x.classList.remove('on'));el.classList.add('on');resetBola()}}
