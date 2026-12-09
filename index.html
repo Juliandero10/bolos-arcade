@@ -9,7 +9,7 @@
   *{box-sizing:border-box}
   body{background:#1a1a2e;color:#fff;font-family:sans-serif;margin:0;padding:0;user-select:none;min-height:100vh;display:flex;overflow-x:hidden}
   
-  /* Barra Lateral Vertical Desplegable (v1.3) */
+  /* Barra Lateral Vertical Desplegable */
   .sidebar{position:fixed;top:0;left:0;height:100vh;width:54px;background:#16213e;border-right:2px solid #0f3460;transition:width 0.25s ease;z-index:100;display:flex;flex-direction:column;overflow:hidden;box-shadow:4px 0 15px rgba(0,0,0,0.4)}
   .sidebar.open{width:270px}
   .side-top{display:flex;align-items:center;height:54px;padding:0 12px;border-bottom:1px solid #0f3460;cursor:pointer;gap:14px;flex-shrink:0}
@@ -18,13 +18,11 @@
   .side-title{font-weight:bold;font-size:15px;color:#e94560;white-space:nowrap;opacity:0;transition:opacity 0.2s}
   .sidebar.open .side-title{opacity:1}
   
-  /* Íconos cuando está contraída */
   .rail-icons{display:flex;flex-direction:column;align-items:center;padding-top:15px;gap:20px}
   .sidebar.open .rail-icons{display:none}
   .rail-btn{font-size:20px;cursor:pointer;padding:8px;border-radius:8px;transition:background 0.2s}
   .rail-btn:hover{background:#0f3460}
 
-  /* Contenido cuando está desplegada */
   .side-content{display:none;flex-direction:column;gap:12px;padding:12px;overflow-y:auto;flex:1}
   .sidebar.open .side-content{display:flex}
 
@@ -45,21 +43,29 @@
   .rk li:last-child{border:none}
   .del-btn{background:#9b2226;color:#fff;border:none;border-radius:4px;padding:2px 6px;font-size:10px;cursor:pointer;margin-left:6px}
 
-  /* Contenedor Principal (a la derecha de la barra) */
+  /* Contenedor Principal */
   .main-wrap{flex:1;margin-left:54px;padding:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh}
-  .top-bar{display:flex;justify-content:flex-end;align-items:center;width:100%;max-width:420px;margin-bottom:10px}
+  .top-bar{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:420px;margin-bottom:10px}
+  .btn-back{background:#0f3460;border:2px solid #e94560;color:#fff;padding:4px 10px;border-radius:6px;font-size:15px;cursor:pointer;display:none;align-items:center;gap:5px}
+  .btn-back:hover{background:#e94560}
   select,button{background:#16213e;color:#fff;border:2px solid #e94560;padding:4px 8px;border-radius:6px;cursor:pointer;font-weight:bold}
 
-  /* Menú Principal (v1.3) */
-  #home-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#16213e;border:2px solid #0f3460;border-radius:16px;padding:35px 25px;width:100%;max-width:350px;box-shadow:0 10px 25px rgba(0,0,0,0.4);margin:auto 0}
-  .home-title{font-size:28px;font-weight:bold;color:#e94560;margin:0 0 15px 0;letter-spacing:1px}
-  .home-logo{font-size:85px;margin:10px 0 25px 0;filter:drop-shadow(0 6px 12px rgba(0,0,0,0.5))}
-  .btn-play{background:#e94560;color:#fff;border:none;padding:14px 40px;font-size:18px;border-radius:10px;cursor:pointer;font-weight:bold;width:100%;transition:transform 0.15s, background 0.2s}
-  .btn-play:hover{background:#ff2e63;transform:scale(1.03)}
+  /* Menú Principal */
+  #home-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#16213e;border:2px solid #0f3460;border-radius:16px;padding:28px 22px;width:100%;max-width:350px;box-shadow:0 10px 25px rgba(0,0,0,0.4);margin:auto 0}
+  .home-title{font-size:26px;font-weight:bold;color:#e94560;margin:0 0 10px 0;letter-spacing:1px}
+  .home-logo{font-size:75px;margin:5px 0 20px 0;filter:drop-shadow(0 6px 12px rgba(0,0,0,0.5))}
+  .btn-play{background:#e94560;color:#fff;border:none;padding:12px 20px;font-size:16px;border-radius:10px;cursor:pointer;font-weight:bold;width:100%;margin-bottom:10px;transition:transform 0.15s}
+  .btn-play:hover{background:#ff2e63;transform:scale(1.02)}
+  .ia-box{width:100%;background:#1a1a2e;border:1px solid #0f3460;border-radius:10px;padding:12px;margin-top:4px}
+  .ia-box label{display:block;font-size:12px;color:#a2a8d3;margin-bottom:6px;font-weight:bold}
+  .ia-sel{width:100%;padding:8px;margin-bottom:10px;font-size:14px;border-color:#2a9d8f}
+  .btn-ia{background:#2a9d8f;margin-bottom:0}
+  .btn-ia:hover{background:#21867a}
 
   /* Área de Juego */
   #game-screen{display:none;flex-direction:column;align-items:center}
-  .panel{display:flex;background:#16213e;padding:7px 15px;border-radius:8px;margin-bottom:8px;width:350px;justify-content:space-around;font-size:15px}
+  .panel{display:flex;background:#16213e;padding:7px 12px;border-radius:8px;margin-bottom:8px;width:350px;justify-content:space-around;font-size:14px}
+  .turno-tag{background:#0f3460;color:#fff;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:8px;border:1px solid #2a9d8f}
   #v11{display:flex;gap:6px;background:#0f3460;padding:5px 10px;border-radius:8px;margin-bottom:8px;align-items:center;font-size:13px}
   .b-btn{border:2px solid transparent;padding:3px 7px}
   .b-btn.on{border-color:#fff}
@@ -115,19 +121,37 @@
 </aside>
 <div class="main-wrap" id="main-wrap">
   <div class="top-bar">
-    <div>Ver: <select id="ver" onchange="setVer()"><option value="1.3" selected>v1.3</option><option value="1.2">v1.2</option><option value="1.1">v1.1</option><option value="1.0">v1.0</option></select></div>
+    <button class="btn-back" id="btn-back" onclick="volverAlMenu()">⬅ Volver</button>
+    <div style="margin-left:auto">Ver: <select id="ver" onchange="setVer()"><option value="1.3" selected>v1.3</option><option value="1.2">v1.2</option><option value="1.1">v1.1</option><option value="1.0">v1.0</option></select></div>
   </div>
 
-  <!-- MENÚ PRINCIPAL (v1.3) -->
+  <!-- MENÚ PRINCIPAL -->
   <section id="home-screen">
     <h1 class="home-title">BOLOS ARCADE</h1>
     <div class="home-logo">🎳</div>
-    <button class="btn-play" onclick="entrarAlJuego()">JUGAR</button>
+    <button class="btn-play" onclick="iniciarPartida('solo')">🎯 Modo Solitario</button>
+    
+    <div class="ia-box">
+      <label for="dif-ia">🤖 Dificultad de la IA:</label>
+      <select id="dif-ia" class="ia-sel">
+        <option value="facil">Fácil</option>
+        <option value="medio" selected>Medio</option>
+        <option value="dificil">Difícil</option>
+        <option value="imposible">Ni a palo le ganas</option>
+      </select>
+      <button class="btn-play btn-ia" onclick="iniciarPartida('ia')">⚔️ Jugar Contra IA</button>
+    </div>
   </section>
 
   <!-- PANTALLA DEL MINIJUEGO -->
   <main id="game-screen">
-    <div class="panel"><div>Ronda: <b id="r">1</b>/5</div><div>Tiro: <b id="t">1</b>/2</div><div>Puntos: <b id="p">0</b></div></div>
+    <div class="turno-tag" id="turno-banner" style="display:none">Turno: Tú</div>
+    <div class="panel">
+      <div>Ronda: <b id="r">1</b>/5</div>
+      <div>Tiro: <b id="t">1</b>/2</div>
+      <div>Tú: <b id="p">0</b></div>
+      <div id="box-ia" style="display:none;color:#2a9d8f">IA: <b id="p-ia">0</b></div>
+    </div>
     <div id="v11">
       <span>Bola:</span>
       <button class="b-btn on" style="background:#16213e" onclick="setBola('c',this)">Clásica</button>
@@ -137,17 +161,19 @@
     <canvas id="c" width="350" height="520"></canvas>
     <div class="info">
       <p id="msg">Arrastra hacia arriba para lanzar.</p>
-      <div style="display:flex;gap:10px;justify-content:center">
-        <button style="background:#e94560" onclick="resetAll()">Reiniciar</button>
-        <button id="btn-home" style="background:#0f3460" onclick="volverAlMenu()">Menú Principal</button>
-      </div>
-      <p id="notas" style="font-size:11px;color:#8d99ae">v1.3: Menú Principal y barra lateral desplegable.</p>
+      <button id="btn-replay" style="background:#e94560;display:none;margin:0 auto" onclick="resetAll()">Jugar de nuevo</button>
+      <p id="notas" style="font-size:11px;color:#8d99ae">v1.3: Modo Solitario, Duelos contra IA y sin reinicio a medias.</p>
     </div>
   </main>
 </div>
 
 <script>
 (function(){const ic=document.createElement('canvas');ic.width=64;ic.height=64;const x=ic.getContext('2d');x.font='54px serif';x.textAlign='center';x.textBaseline='middle';x.fillText('🎳',32,36);document.getElementById('favicon').href=ic.toDataURL()})();
+
+let modoJuego = 'solo'; // 'solo' o 'ia'
+let difIA = 'medio';
+let turnoIA = false;
+let ptsIA = 0;
 
 function toggleSide(){
   const sb = document.getElementById('sidebar');
@@ -156,14 +182,24 @@ function toggleSide(){
   icon.innerText = sb.classList.contains('open') ? '✕' : '☰';
 }
 
-function entrarAlJuego(){
+function iniciarPartida(modo){
+  modoJuego = modo;
+  difIA = document.getElementById('dif-ia').value;
   document.getElementById('home-screen').style.display = 'none';
   document.getElementById('game-screen').style.display = 'flex';
+  document.getElementById('btn-back').style.display = 'flex';
+  document.getElementById('box-ia').style.display = modo === 'ia' ? 'block' : 'none';
+  document.getElementById('turno-banner').style.display = modo === 'ia' ? 'inline-block' : 'none';
   resetAll();
 }
 
 function volverAlMenu(){
+  if(r >= 1 && r <= 5 && (pts > 0 || ptsIA > 0 || t === 2 || turnoIA)){
+    if(!confirm("Si vuelves al menú ahora se perderá el progreso de esta partida. ¿Salir?")) return;
+  }
+  turnoIA = false;
   document.getElementById('game-screen').style.display = 'none';
+  document.getElementById('btn-back').style.display = 'none';
   document.getElementById('home-screen').style.display = 'flex';
 }
 
@@ -281,48 +317,92 @@ function setVer(){
   const mw = document.getElementById('main-wrap');
   const home = document.getElementById('home-screen');
   const game = document.getElementById('game-screen');
-  const btnHome = document.getElementById('btn-home');
+  const btnBack = document.getElementById('btn-back');
 
   if(ver === "1.3"){
     sb.style.display = "flex";
     mw.style.marginLeft = "54px";
     home.style.display = "flex";
     game.style.display = "none";
-    btnHome.style.display = "inline-block";
+    btnBack.style.display = "none";
   } else if(ver === "1.2"){
+    modoJuego = 'solo';
     sb.style.display = "flex";
     sb.classList.add('open');
     document.getElementById('hamb-icon').innerText = '✕';
     mw.style.marginLeft = "270px";
     home.style.display = "none";
     game.style.display = "flex";
-    btnHome.style.display = "none";
+    btnBack.style.display = "none";
   } else {
+    modoJuego = 'solo';
     sb.style.display = "none";
     mw.style.marginLeft = "0px";
     home.style.display = "none";
     game.style.display = "flex";
-    btnHome.style.display = "none";
+    btnBack.style.display = "none";
   }
 
   document.getElementById('v11').style.display = ver==="1.0" ? "none" : "flex";
-  const txt={"1.0":"v1.0: Clásica.","1.1":"v1.1: Bolas y táctil.","1.2":"v1.2: Perfil único con contraseña y Ranking.","1.3":"v1.3: Menú Principal y barra lateral desplegable."};
+  const txt={"1.0":"v1.0: Clásica.","1.1":"v1.1: Bolas y táctil.","1.2":"v1.2: Perfil único con contraseña y Ranking.","1.3":"v1.3: Modo Solitario, Duelos contra IA y sin reinicio a medias."};
   document.getElementById('notas').innerText=txt[ver];
   if(ver==="1.0")tipo="c";
   resetAll();
 }
 
-function setBola(k,el){if(!b.go){tipo=k;document.querySelectorAll('.b-btn').forEach(x=>x.classList.remove('on'));el.classList.add('on');resetBola()}}
+function setBola(k,el){if(!b.go && !turnoIA){tipo=k;document.querySelectorAll('.b-btn').forEach(x=>x.classList.remove('on'));el.classList.add('on');resetBola()}}
 function initBolos(){bolos=[];[{y:140,n:1},{y:112,n:2},{y:84,n:3},{y:56,n:4}].forEach(f=>{let sx=175-((f.n-1)*34)/2;for(let i=0;i<f.n;i++)bolos.push({x:sx+i*34,y:f.y,r:10,vx:0,vy:0,out:false})})}
 function resetBola(){let c=cfgs[tipo];b={x:175,y:450,r:c.rad,vx:0,vy:0,cur:0,go:false};wait=false}
-function resetAll(){pts=0;r=1;t=1;caidos=0;updUI();initBolos();resetBola();document.getElementById('msg').innerText="Arrastra hacia arriba para lanzar."}
-function updUI(){document.getElementById('r').innerText=r<=5?r:5;document.getElementById('t').innerText=t;document.getElementById('p').innerText=pts}
+
+function resetAll(){
+  pts=0; ptsIA=0; r=1; t=1; caidos=0; turnoIA=false;
+  document.getElementById('btn-replay').style.display = (ver === "1.3") ? "none" : "inline-block";
+  updTurnoUI(); updUI(); initBolos(); resetBola();
+  document.getElementById('msg').innerText="Arrastra hacia arriba para lanzar.";
+}
+
+function updTurnoUI(){
+  const bnr = document.getElementById('turno-banner');
+  if(modoJuego !== 'ia') return;
+  bnr.innerText = turnoIA ? `🤖 Turno de IA (${difIA.toUpperCase()})` : "🎯 Tu turno";
+  bnr.style.borderColor = turnoIA ? "#e94560" : "#2a9d8f";
+}
+
+function updUI(){
+  document.getElementById('r').innerText=r<=5?r:5;
+  document.getElementById('t').innerText=t;
+  document.getElementById('p').innerText=pts;
+  document.getElementById('p-ia').innerText=ptsIA;
+}
+
 function getPos(e){let rc=cv.getBoundingClientRect(),cx=e.touches?e.touches[0].clientX:e.clientX,cy=e.touches?e.touches[0].clientY:e.clientY;return{x:cx-rc.left,y:cy-rc.top}}
-function start(e){if(!b.go&&!wait&&r<=5){p0=p1=getPos(e);drag=true}}
+function start(e){if(!b.go&&!wait&&r<=5&&!turnoIA){p0=p1=getPos(e);drag=true}}
 function move(e){if(drag)p1=getPos(e)}
 function end(){if(!drag)return;drag=false;let dx=p1.x-p0.x,dy=p1.y-p0.y;if(dy<-20){let c=cfgs[tipo];b.go=true;b.vy=Math.max(dy*0.12,-17);b.vx=dx*0.05;b.cur=-dx*c.cur}}
 cv.onmousedown=start;cv.onmousemove=move;cv.onmouseup=end;
 cv.ontouchstart=e=>{if(ver!=="1.0")start(e)};cv.ontouchmove=e=>{if(ver!=="1.0")move(e)};cv.ontouchend=()=>{if(ver!=="1.0")end()};
+
+function disparoIA(){
+  if(!turnoIA || r > 5) return;
+  let cfg = cfgs[tipo];
+  // Apuntar al bolo que siga en pie o al hueco (pocket)
+  let objetivoX = 183; // Pocket ideal para strike
+  if(t === 2 && bolos.length > 0) objetivoX = bolos[0].x;
+
+  let error = 0;
+  if(difIA === 'facil') error = (Math.random() - 0.5) * 95;
+  else if(difIA === 'medio') error = (Math.random() - 0.5) * 45;
+  else if(difIA === 'dificil') error = (Math.random() - 0.5) * 16;
+  else if(difIA === 'imposible') error = (Math.random() - 0.5) * 2.5; // Casi perfección absoluta
+
+  let targetX = objetivoX + error;
+  let frames = 22;
+  b.go = true;
+  b.vy = -16.5;
+  let curvaIA = difIA === 'imposible' ? -0.04 : (Math.random() - 0.5) * 0.03;
+  b.cur = curvaIA;
+  b.vx = ((targetX - b.x) / frames) - (0.5 * curvaIA * frames);
+}
 
 function loop(){
   ctx.clearRect(0,0,350,520);ctx.fillStyle="#3d2616";ctx.fillRect(0,0,32,520);ctx.fillRect(318,0,32,520);
@@ -348,24 +428,60 @@ function loop(){
     });
     ctx.fillStyle=p.out?"#bbb":"#fff";ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();ctx.strokeStyle="#e94560";ctx.lineWidth=2;ctx.stroke();
   });
-  ctx.fillStyle=c.col;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,7);ctx.fill();
+  ctx.fillStyle=turnoIA?"#2a9d8f":c.col;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,7);ctx.fill();
   requestAnimationFrame(loop);
 }
 
 function turno(){
-  pts+=caidos;let m=document.getElementById('msg');
+  let m=document.getElementById('msg');
+  if(!turnoIA) pts+=caidos; else ptsIA+=caidos;
+
   if(t===1&&caidos===10){
-    m.innerText="🔥 ¡STRIKE! +5";pts+=5;
-    if((ver==="1.3"||ver==="1.2")&&actUser&&db[actUser]){db[actUser].st++;saveDB()}
-    nextR();
-  }else if(t===1){m.innerText="Derribaste "+caidos;bolos=bolos.filter(x=>!x.out);caidos=0;t=2;resetBola()}
-  else{if(bolos.length===caidos){m.innerText="⚡ ¡SPARE! +2";pts+=2}else m.innerText="Fin de ronda "+r;nextR()}
+    m.innerText = turnoIA ? "🤖 IA hizo ¡STRIKE! +5" : "🔥 ¡STRIKE! +5";
+    if(!turnoIA){
+      pts+=5;
+      if((ver==="1.3"||ver==="1.2")&&actUser&&db[actUser]){db[actUser].st++;saveDB()}
+    } else ptsIA+=5;
+    finTurnoJugador();
+  } else if(t===1){
+    m.innerText = (turnoIA ? "🤖 IA derribó " : "Derribaste ") + caidos;
+    bolos=bolos.filter(x=>!x.out); caidos=0; t=2; resetBola();
+    if(turnoIA) setTimeout(disparoIA, 1100);
+  } else {
+    if(bolos.length===caidos){
+      m.innerText = turnoIA ? "🤖 IA hizo ¡SPARE! +2" : "⚡ ¡SPARE! +2";
+      if(!turnoIA) pts+=2; else ptsIA+=2;
+    } else m.innerText = (turnoIA ? "Fin turno IA - Ronda " : "Fin tu turno - Ronda ") + r;
+    finTurnoJugador();
+  }
   updUI();
+}
+
+function finTurnoJugador(){
+  if(modoJuego === 'ia' && !turnoIA){
+    turnoIA = true;
+    t = 1; caidos = 0;
+    updTurnoUI();
+    initBolos(); resetBola();
+    setTimeout(disparoIA, 1200);
+  } else {
+    turnoIA = false;
+    updTurnoUI();
+    nextR();
+  }
 }
 
 function nextR(){
   if(r>=5){
-    document.getElementById('msg').innerText="🏆 Final: "+pts+" pts";r=6;updUI();
+    let res = "🏆 Final: " + pts + " pts";
+    if(modoJuego === 'ia'){
+      if(pts > ptsIA) res = `🎉 ¡GANASTE! (${pts} a ${ptsIA})`;
+      else if(pts < ptsIA) res = `🤖 Ganó la IA (${ptsIA} a ${pts})`;
+      else res = `🤝 ¡EMPATE! (${pts} a ${ptsIA})`;
+    }
+    document.getElementById('msg').innerText = res;
+    document.getElementById('btn-replay').style.display = "inline-block";
+    r=6; updUI();
     if((ver==="1.3"||ver==="1.2")&&actUser&&db[actUser]){
       let j=db[actUser];j.pj++;j.tot+=pts;if(pts>j.rc)j.rc=pts;saveDB();updProf();
     }
@@ -377,6 +493,7 @@ updProf();initBolos();loop();
 </script>
 </body>
 </html>
+
 
 
 
