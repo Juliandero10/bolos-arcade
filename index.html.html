@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Bolos Arcade</title>
+<style>
+  body { background:#1a1a2e; color:#fff; font-family:sans-serif; display:flex; flex-direction:column; align-items:center; margin:0; padding:15px; user-select:none; }
+  .top { display:flex; justify-content:space-between; align-items:center; width:360px; margin-bottom:10px; }
+  h1 { margin:0; color:#e94560; font-size:22px; }
+  select, button { background:#16213e; color:#fff; border:2px solid #e94560; padding:5px 10px; border-radius:6px; cursor:pointer; font-weight:bold; }
+  .panel { display:flex; gap:15px; background:#16213e; padding:8px 20px; border-radius:8px; margin-bottom:10px; }
+  #v11 { display:flex; gap:8px; background:#0f3460; padding:6px 12px; border-radius:8px; margin-bottom:10px; align-items:center; font-size:14px; }
+  .b-btn { border:2px solid transparent; padding:4px 8px; }
+  .b-btn.on { border-color:#fff; }
+  canvas { background:#d4a373; border:8px solid #5c3a21; border-radius:12px; touch-action:none; }
+  .info { text-align:center; margin-top:10px; color:#a2a8d3; font-size:14px; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h1>🎳 Bolos Arcade</h1>
+  <div>
+    Versión:
+    <select id="ver" onchange="setVer()">
+      <option value="1.1" selected>v1.1 (Actual)</option>
+      <option value="1.0">v1.0 (Clásica)</option>
+    </select>
+  </div>
+</div>
+
+<div class="panel">
+  <div>Ronda: <b id="r">1</b>/5</div>
+  <div>Tiro: <b id="t">1</b>/2</div>
+  <div>Puntos: <b id="p">0</b></div>
+</div>
+
+<div id="v11">
+  <span>Bola:</span>
+  <button class="b-btn on" style="background:#16213e" onclick="setBola('c',this)">Clásica</button>
+  <button class="b-btn" style="background:#9b2226" onclick="setBola('p',this)">Pesada</button>
+  <button class="b-btn" style="background:#2a9d8f" onclick="setBola('e',this)">Efecto+</button>
+</div>
+
+<canvas id="c" width="350" height="520"></canvas>
+
+<div class="info">
+  <p id="msg">Arrastra hacia arriba para lanzar.</p>
+  <button style="background:#e94560" onclick="resetAll()">Reiniciar</button>
+  <p id="notas" style="font-size:12px;color:#8d99ae">v1.1: Selector de bolas y control táctil.</p>
+</div>
+
+<script>
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+let ver = "1.1", tipo = "c", pts = 0, r = 1, t = 1, caidos = 0, wait = false, drag = false;
+let p0 = {x:0,y:0}, p1 = {x:0,y:0}, bolos = [];
+const cfgs = {
+  c: { col:"#16213e", rad:17, f:1.0, cur:0.0015 },
+  p: { col:"#9b2226", rad:20, f:1.35, cur:0.0008 },
+  e: { col:"#2a9d8f", rad:15, f:0.9, cur:0.0032 }
+};
+let b = { x:175, y:450, r:17, vx:0, vy:0, cur:0, go:false };
+
+function setVer() {
+  ver = document.getElementById('ver').value;
+  document.getElementById('v11').style.display = ver === "1.0" ? "none" : "flex";
+  document.getElementById('notas').innerText = ver === "1.0" ? "v1.0: Versión original clásica." : "v1.1: Selector de bolas y control táctil.";
+  if (ver === "1.0") tipo = "c";
+  resetAll();
+}
+
+function setBola(k, el) {
+  if (b.go) return;
+  tipo = k;
+  document.querySelectorAll('.b-btn').forEach(x => x.classList.remove('on'));
+  el.classList.add('on');
+  resetBola();
+}
+
+function initBolos() {
+  bolos = [];
+  [{y:140,n:1},{y:112,n:2},{y:84,n:3},{y:56,n:4}].forEach(f => {
+    let sx = 175 - ((f.n - 1) * 34) / 2;
+    for (let i = 0; i < f.n; i++) bolos.push({ x:sx + i*34, y:f.y, r:10, vx:0, vy:0, out:false });
+  });
+}
+
+function resetBola() {
+  let cfg = cfgs[tipo];
+  b = { x:175, y:450, r:cfg.rad, vx:0, vy:0, cur:0, go:false };
+  wait = false;
+}
+
+function resetAll() {
+  pts = 0; r = 1; t = 1; caidos = 0;
+  updUI(); initBolos(); resetBola();
+  document.getElementById('msg').innerText = "Arrastra hacia arriba para lanzar.";
+}
+
+function updUI() {
+  document.getElementById('r').innerText = r;
+  document.getElementById('t').innerText = t;
+  document.getElementById('p').innerText = pts;
+}
+
+function getPos(e) {
+  let rect = cv.getBoundingClientRect();
+  let cx = e.touches ? e.touches[0].clientX : e.clientX;
+  let cy = e.touches ? e.touches[0].clientY : e.clientY;
+  return { x: cx - rect.left, y: cy - rect.top };
+}
+
+function start(e) { if (!b.go && !wait) { p0 = p1 = getPos(e); drag = true; } }
+function move(e) { if (drag) p1 = getPos(e); }
+function end() {
+  if (!drag) return;
+  drag = false;
+  let dx = p1.x - p0.x, dy = p1.y - p0.y;
+  if (dy < -20) {
+    let cfg = cfgs[tipo];
+    b.go = true; b.vy = Math.max(dy * 0.12, -17); b.vx = dx * 0.05; b.cur = -dx * cfg.cur;
+  }
+}
+
+cv.onmousedown = start; cv.onmousemove = move; cv.onmouseup = end;
+cv.ontouchstart = e => { if(ver==="1.1") start(e); };
+cv.ontouchmove = e => { if(ver==="1.1") move(e); };
+cv.ontouchend = () => { if(ver==="1.1") end(); };
+
+function loop() {
+  ctx.clearRect(0, 0, 350, 520);
+  ctx.fillStyle = "#3d2616"; ctx.fillRect(0, 0, 32, 520); ctx.fillRect(318, 0, 32, 520);
+  ctx.strokeStyle = "#e94560"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(32, 410); ctx.lineTo(318, 410); ctx.stroke();
+
+  if (drag) {
+    ctx.strokeStyle = "#e94560"; ctx.setLineDash([6,6]); ctx.beginPath();
+    ctx.moveTo(b.x, b.y); ctx.lineTo(b.x + (p1.x - p0.x), b.y + (p1.y - p0.y)); ctx.stroke(); ctx.setLineDash([]);
+  }
+
+  let cfg = cfgs[tipo];
+  if (b.go) {
+    b.vx += b.cur; b.x += b.vx; b.y += b.vy;
+    if (b.x < 32 || b.x > 318) { b.cur = 0; b.vx = 0; b.x = b.x < 32 ? 20 : 330; }
+    if (b.y < -25 && !wait) { wait = true; setTimeout(turno, 1000); }
+  }
+
+  bolos.forEach((p, i) => {
+    if (p.out) { p.x += p.vx; p.y += p.vy; p.vx *= 0.94; p.vy *= 0.94; }
+    if (b.go && Math.hypot(b.x - p.x, b.y - p.y) < b.r + p.r) {
+      if (!p.out) { p.out = true; caidos++; }
+      let a = Math.atan2(p.y - b.y, p.x - b.x);
+      p.vx = (Math.cos(a)*8 + b.vx*0.5)*cfg.f; p.vy = (Math.sin(a)*8 + b.vy*0.5)*cfg.f;
+      b.vx *= 0.85; b.vy *= 0.85;
+    }
+    bolos.forEach((p2, j) => {
+      if (i !== j && (p.out || p2.out) && Math.hypot(p.x - p2.x, p.y - p2.y) < p.r + p2.r) {
+        if (!p2.out) { p2.out = true; caidos++; }
+        if (!p.out) { p.out = true; caidos++; }
+        let a = Math.atan2(p2.y - p.y, p2.x - p.x);
+        p2.vx += Math.cos(a)*3*cfg.f; p2.vy += Math.sin(a)*3*cfg.f;
+      }
+    });
+    ctx.fillStyle = p.out ? "#bbb" : "#fff"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+    ctx.strokeStyle = "#e94560"; ctx.lineWidth = 2; ctx.stroke();
+  });
+
+  ctx.fillStyle = cfg.col; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.fill();
+  requestAnimationFrame(loop);
+}
+
+function turno() {
+  pts += caidos;
+  let m = document.getElementById('msg');
+  if (t === 1 && caidos === 10) { m.innerText = "🔥 ¡STRIKE! +5"; pts += 5; nextR(); }
+  else if (t === 1) { m.innerText = "Derribaste " + caidos; bolos = bolos.filter(x => !x.out); caidos = 0; t = 2; resetBola(); }
+  else {
+    if (bolos.length === caidos) { m.innerText = "⚡ ¡SPARE! +2"; pts += 2; }
+    else m.innerText = "Fin de ronda " + r;
+    nextR();
+  }
+  updUI();
+}
+
+function nextR() {
+  if (r >= 5) { document.getElementById('msg').innerText = "🏆 Final: " + pts + " pts"; updUI(); return; }
+  r++; t = 1; caidos = 0; initBolos(); resetBola();
+}
+
+initBolos(); loop();
+</script>
+</body>
+</html>
+
