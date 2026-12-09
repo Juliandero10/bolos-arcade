@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <title>Bolos Arcade</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='https://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎳</text></svg>">
+  <link id="icono-web" rel="icon">
+<script>
+  const ns = "http" + "://www.w3.org/2000/svg";
+  document.getElementById("icono-web").href = `data:image/svg+xml,<svg xmlns='${ns}' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎳</text></svg>`;
+</script>
 <style>
   body { background:#1a1a2e; color:#fff; font-family:sans-serif; display:flex; flex-direction:column; align-items:center; margin:0; padding:15px; user-select:none; }
   .top { display:flex; justify-content:space-between; align-items:center; width:360px; margin-bottom:10px; }
