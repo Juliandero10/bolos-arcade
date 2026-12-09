@@ -8,8 +8,6 @@
 <style>
   *{box-sizing:border-box}
   body{background:#1a1a2e;color:#fff;font-family:sans-serif;margin:0;padding:0;user-select:none;min-height:100vh;display:flex;overflow-x:hidden}
-  
-  /* Barra Lateral Vertical Desplegable */
   .sidebar{position:fixed;top:0;left:0;height:100vh;width:54px;background:#16213e;border-right:2px solid #0f3460;transition:width 0.25s ease;z-index:100;display:flex;flex-direction:column;overflow:hidden;box-shadow:4px 0 15px rgba(0,0,0,0.4)}
   .sidebar.open{width:270px}
   .side-top{display:flex;align-items:center;height:54px;padding:0 12px;border-bottom:1px solid #0f3460;cursor:pointer;gap:14px;flex-shrink:0}
@@ -17,15 +15,12 @@
   .hamb{font-size:24px;width:28px;text-align:center;color:#fff;flex-shrink:0}
   .side-title{font-weight:bold;font-size:15px;color:#e94560;white-space:nowrap;opacity:0;transition:opacity 0.2s}
   .sidebar.open .side-title{opacity:1}
-  
   .rail-icons{display:flex;flex-direction:column;align-items:center;padding-top:15px;gap:20px}
   .sidebar.open .rail-icons{display:none}
   .rail-btn{font-size:20px;cursor:pointer;padding:8px;border-radius:8px;transition:background 0.2s}
   .rail-btn:hover{background:#0f3460}
-
   .side-content{display:none;flex-direction:column;gap:12px;padding:12px;overflow-y:auto;flex:1}
   .sidebar.open .side-content{display:flex}
-
   .box{background:#1a1a2e;padding:10px;border-radius:8px;border:1px solid #0f3460}
   .box h3{margin:0 0 8px 0;font-size:14px;color:#e94560;border-bottom:1px solid #0f3460;padding-bottom:4px;display:flex;justify-content:space-between;align-items:center}
   input{width:100%;padding:7px;border-radius:6px;border:1px solid #e94560;background:#16213e;color:#fff;margin-bottom:7px;font-size:13px}
@@ -42,15 +37,11 @@
   .rk li{display:flex;justify-content:space-between;align-items:center;padding:5px 4px;border-bottom:1px solid #0f3460;font-size:12px}
   .rk li:last-child{border:none}
   .del-btn{background:#9b2226;color:#fff;border:none;border-radius:4px;padding:2px 6px;font-size:10px;cursor:pointer;margin-left:6px}
-
-  /* Contenedor Principal */
   .main-wrap{flex:1;margin-left:54px;padding:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh}
   .top-bar{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:420px;margin-bottom:10px}
   .btn-back{background:#0f3460;border:2px solid #e94560;color:#fff;padding:4px 10px;border-radius:6px;font-size:15px;cursor:pointer;display:none;align-items:center;gap:5px}
   .btn-back:hover{background:#e94560}
   select,button{background:#16213e;color:#fff;border:2px solid #e94560;padding:4px 8px;border-radius:6px;cursor:pointer;font-weight:bold}
-
-  /* Menú Principal */
   #home-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#16213e;border:2px solid #0f3460;border-radius:16px;padding:28px 22px;width:100%;max-width:350px;box-shadow:0 10px 25px rgba(0,0,0,0.4);margin:auto 0}
   .home-title{font-size:26px;font-weight:bold;color:#e94560;margin:0 0 10px 0;letter-spacing:1px}
   .home-logo{font-size:75px;margin:5px 0 20px 0;filter:drop-shadow(0 6px 12px rgba(0,0,0,0.5))}
@@ -61,8 +52,6 @@
   .ia-sel{width:100%;padding:8px;margin-bottom:10px;font-size:14px;border-color:#2a9d8f}
   .btn-ia{background:#2a9d8f;margin-bottom:0}
   .btn-ia:hover{background:#21867a}
-
-  /* Área de Juego */
   #game-screen{display:none;flex-direction:column;align-items:center}
   .panel{display:flex;background:#16213e;padding:7px 12px;border-radius:8px;margin-bottom:8px;width:350px;justify-content:space-around;font-size:14px}
   .turno-tag{background:#0f3460;color:#fff;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:8px;border:1px solid #2a9d8f}
@@ -125,12 +114,10 @@
     <div style="margin-left:auto">Ver: <select id="ver" onchange="setVer()"><option value="1.3" selected>v1.3</option><option value="1.2">v1.2</option><option value="1.1">v1.1</option><option value="1.0">v1.0</option></select></div>
   </div>
 
-  <!-- MENÚ PRINCIPAL -->
   <section id="home-screen">
     <h1 class="home-title">BOLOS ARCADE</h1>
     <div class="home-logo">🎳</div>
     <button class="btn-play" onclick="iniciarPartida('solo')">🎯 Modo Solitario</button>
-    
     <div class="ia-box">
       <label for="dif-ia">🤖 Dificultad de la IA:</label>
       <select id="dif-ia" class="ia-sel">
@@ -143,7 +130,6 @@
     </div>
   </section>
 
-  <!-- PANTALLA DEL MINIJUEGO -->
   <main id="game-screen">
     <div class="turno-tag" id="turno-banner" style="display:none">Turno: Tú</div>
     <div class="panel">
@@ -162,7 +148,7 @@
     <div class="info">
       <p id="msg">Arrastra hacia arriba para lanzar.</p>
       <button id="btn-replay" style="background:#e94560;display:none;margin:0 auto" onclick="resetAll()">Jugar de nuevo</button>
-      <p id="notas" style="font-size:11px;color:#8d99ae">v1.3: Modo Solitario, Duelos contra IA y sin reinicio a medias.</p>
+      <p id="notas" style="font-size:11px;color:#8d99ae">v1.3: Modo Solitario, Duelos contra IA y Ranking.</p>
     </div>
   </main>
 </div>
@@ -170,211 +156,143 @@
 <script>
 (function(){const ic=document.createElement('canvas');ic.width=64;ic.height=64;const x=ic.getContext('2d');x.font='54px serif';x.textAlign='center';x.textBaseline='middle';x.fillText('🎳',32,36);document.getElementById('favicon').href=ic.toDataURL()})();
 
-let modoJuego = 'solo'; // 'solo' o 'ia'
-let difIA = 'medio';
-let turnoIA = false;
-let ptsIA = 0;
+let modoJuego='solo', difIA='medio', turnoIA=false, ptsIA=0;
 
 function toggleSide(){
-  const sb = document.getElementById('sidebar');
-  const icon = document.getElementById('hamb-icon');
+  const sb=document.getElementById('sidebar'), ic=document.getElementById('hamb-icon');
   sb.classList.toggle('open');
-  icon.innerText = sb.classList.contains('open') ? '✕' : '☰';
+  ic.innerText=sb.classList.contains('open')?'✕':'☰';
 }
 
 function iniciarPartida(modo){
-  modoJuego = modo;
-  difIA = document.getElementById('dif-ia').value;
-  document.getElementById('home-screen').style.display = 'none';
-  document.getElementById('game-screen').style.display = 'flex';
-  document.getElementById('btn-back').style.display = 'flex';
-  document.getElementById('box-ia').style.display = modo === 'ia' ? 'block' : 'none';
-  document.getElementById('turno-banner').style.display = modo === 'ia' ? 'inline-block' : 'none';
+  modoJuego=modo; difIA=document.getElementById('dif-ia').value;
+  document.getElementById('home-screen').style.display='none';
+  document.getElementById('game-screen').style.display='flex';
+  document.getElementById('btn-back').style.display='flex';
+  document.getElementById('box-ia').style.display=modo==='ia'?'block':'none';
+  document.getElementById('turno-banner').style.display=modo==='ia'?'inline-block':'none';
   resetAll();
 }
 
 function volverAlMenu(){
-  if(r >= 1 && r <= 5 && (pts > 0 || ptsIA > 0 || t === 2 || turnoIA)){
-    if(!confirm("Si vuelves al menú ahora se perderá el progreso de esta partida. ¿Salir?")) return;
+  if(r>=1 && r<=5 && (pts>0 || ptsIA>0 || t===2 || turnoIA)){
+    if(!confirm("Si vuelves al menú ahora se perderá esta partida. ¿Salir?")) return;
   }
-  turnoIA = false;
-  document.getElementById('game-screen').style.display = 'none';
-  document.getElementById('btn-back').style.display = 'none';
-  document.getElementById('home-screen').style.display = 'flex';
+  turnoIA=false;
+  document.getElementById('game-screen').style.display='none';
+  document.getElementById('btn-back').style.display='none';
+  document.getElementById('home-screen').style.display='flex';
 }
 
-const HASH_ADMIN = "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9";
-let isAdmin = false, clicsTrofeo = 0, timerTrofeo = null;
+const HASH_ADMIN = "12618e6aa21c92455df86ca891c57bb21dc620042e6c80854cec28d7ffe91036";
+let isAdmin=false, clicsTrofeo=0, timerTrofeo=null;
 let avSel='🎳', actUser=null, db=JSON.parse(localStorage.getItem('bolos_db_v12'))||{};
 
-async function cifrarTexto(texto) {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+async function cifrarTexto(texto){
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(texto));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
 }
 
-document.getElementById('secreto-trofeo').addEventListener('click', async () => {
-  clicsTrofeo++;
-  clearTimeout(timerTrofeo);
-  timerTrofeo = setTimeout(() => { clicsTrofeo = 0; }, 800);
-  if (clicsTrofeo === 3) {
-    clicsTrofeo = 0;
-    if (isAdmin) return salirAdmin();
-    const clave = prompt("Acceso restringido:");
-    if (!clave) return;
-    const hashIngresado = await cifrarTexto(clave);
-    if (hashIngresado === HASH_ADMIN) {
-      isAdmin = true;
-      document.getElementById('adm-tag').style.display = 'inline';
-      renderRk();
+document.getElementById('secreto-trofeo').addEventListener('click',async()=>{
+  clicsTrofeo++; clearTimeout(timerTrofeo);
+  timerTrofeo=setTimeout(()=>{clicsTrofeo=0;},800);
+  if(clicsTrofeo===3){
+    clicsTrofeo=0;
+    if(isAdmin) return salirAdmin();
+    const clave=prompt("Acceso restringido:");
+    if(!clave) return;
+    if(await cifrarTexto(clave)===HASH_ADMIN){
+      isAdmin=true; document.getElementById('adm-tag').style.display='inline'; renderRk();
     } else alert("Clave incorrecta.");
   }
 });
 
-function salirAdmin() { isAdmin = false; document.getElementById('adm-tag').style.display = 'none'; renderRk(); }
+function salirAdmin(){isAdmin=false;document.getElementById('adm-tag').style.display='none';renderRk()}
 function setAv(a,b){avSel=a;document.querySelectorAll('.av').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
 
 function revisarLimitePerfil(){
-  const yaExiste = localStorage.getItem('bolos_creado_v12');
-  const btn = document.getElementById('btn-auth');
-  const hint = document.getElementById('auth-hint');
-  const avBox = document.getElementById('av-box');
+  const yaExiste=localStorage.getItem('bolos_creado_v12');
+  const btn=document.getElementById('btn-auth'), hint=document.getElementById('auth-hint'), avBox=document.getElementById('av-box');
   if(yaExiste && db[yaExiste]){
-    btn.innerText = "Iniciar Sesión";
-    hint.innerText = "Cuenta registrada (" + yaExiste + "). Ingresa tu clave.";
-    avBox.style.display = "none";
+    btn.innerText="Iniciar Sesión"; hint.innerText="Cuenta registrada ("+yaExiste+"). Ingresa tu clave."; avBox.style.display="none";
   } else {
-    btn.innerText = "Crear Cuenta Única";
-    hint.innerText = "Solo se permite 1 perfil por jugador.";
-    avBox.style.display = "flex";
+    btn.innerText="Crear Cuenta Única"; hint.innerText="Solo se permite 1 perfil por jugador."; avBox.style.display="flex";
   }
 }
 
 async function saveProf(){
-  const n=document.getElementById('in-nom').value.trim();
-  const pw=document.getElementById('in-pass').value.trim();
+  const n=document.getElementById('in-nom').value.trim(), pw=document.getElementById('in-pass').value.trim();
   if(!n || !pw) return alert("Escribe un apodo y una contraseña.");
-  const pwHash = await cifrarTexto(pw);
-  const yaExiste = localStorage.getItem('bolos_creado_v12');
+  const pwHash=await cifrarTexto(pw), yaExiste=localStorage.getItem('bolos_creado_v12');
   if(db[n]){
-    if(db[n].pw !== pwHash) return alert("❌ Contraseña incorrecta.");
+    if(db[n].pw!==pwHash) return alert("❌ Contraseña incorrecta.");
     actUser=n;
   } else {
-    if(yaExiste && db[yaExiste] && !isAdmin) return alert("⛔ Ya existe un perfil único (" + yaExiste + "). No puedes crear otro.");
-    db[n]={n, pw: pwHash, av:avSel, pj:0, rc:0, st:0, tot:0};
-    localStorage.setItem('bolos_creado_v12', n);
-    actUser=n;
-    alert("✅ Perfil único creado con éxito.");
+    if(yaExiste && db[yaExiste] && !isAdmin) return alert("⛔ Ya existe un perfil único ("+yaExiste+").");
+    db[n]={n,pw:pwHash,av:avSel,pj:0,rc:0,st:0,tot:0};
+    localStorage.setItem('bolos_creado_v12',n); actUser=n;
+    alert("✅ Perfil único creado y añadido al Ranking.");
   }
   localStorage.setItem('bolos_u_v12',n); saveDB(); updProf();
 }
 function logout(){
   actUser=null; localStorage.removeItem('bolos_u_v12');
-  document.getElementById('f-prof').style.display='block';
-  document.getElementById('v-prof').style.display='none';
-  document.getElementById('in-nom').value='';
-  document.getElementById('in-pass').value='';
+  document.getElementById('f-prof').style.display='block'; document.getElementById('v-prof').style.display='none';
+  document.getElementById('in-nom').value=''; document.getElementById('in-pass').value='';
   revisarLimitePerfil();
 }
 
 function borrarPerfil(nombre){
   if(!isAdmin) return;
-  if(confirm("¿Eliminar definitivamente el perfil de " + nombre + "?")){
+  if(confirm("¿Eliminar definitivamente el perfil de "+nombre+"?")){
     delete db[nombre];
-    if(localStorage.getItem('bolos_creado_v12') === nombre) localStorage.removeItem('bolos_creado_v12');
-    if(actUser === nombre) logout();
-    saveDB();
-    revisarLimitePerfil();
+    if(localStorage.getItem('bolos_creado_v12')===nombre) localStorage.removeItem('bolos_creado_v12');
+    if(actUser===nombre) logout();
+    saveDB(); revisarLimitePerfil();
   }
 }
 
 function saveDB(){localStorage.setItem('bolos_db_v12',JSON.stringify(db));renderRk()}
 
 function updProf(){
-  const s=localStorage.getItem('bolos_u_v12');if(s&&db[s])actUser=s;
+  const s=localStorage.getItem('bolos_u_v12'); if(s&&db[s])actUser=s;
   if(actUser&&db[actUser]){
     const j=db[actUser];
-    document.getElementById('f-prof').style.display='none';document.getElementById('v-prof').style.display='block';
-    document.getElementById('p-av').innerText=j.av;document.getElementById('p-nm').innerText=j.n;
-    document.getElementById('s-pj').innerText=j.pj;document.getElementById('s-rc').innerText=j.rc;
-    document.getElementById('s-st').innerText=j.st;document.getElementById('s-pr').innerText=j.pj?Math.round(j.tot/j.pj):0;
+    document.getElementById('f-prof').style.display='none'; document.getElementById('v-prof').style.display='block';
+    document.getElementById('p-av').innerText=j.av; document.getElementById('p-nm').innerText=j.n;
+    document.getElementById('s-pj').innerText=j.pj; document.getElementById('s-rc').innerText=j.rc;
+    document.getElementById('s-st').innerText=j.st; document.getElementById('s-pr').innerText=j.pj?Math.round(j.tot/j.pj):0;
   } else revisarLimitePerfil();
   renderRk();
 }
 
 function renderRk(){
-  const l=document.getElementById('rk-list'),arr=Object.values(db).sort((a,b)=>b.rc-a.rc);
+  const l=document.getElementById('rk-list'), arr=Object.values(db).sort((a,b)=>b.rc-a.rc);
   l.innerHTML=arr.length?arr.map((j,i)=>`<li><span><b style="color:#e94560">#${i+1}</b> ${j.av} ${j.n}</span><span><b style="color:#2a9d8f">${j.rc} pts</b>${isAdmin?`<button class="del-btn" onclick="borrarPerfil('${j.n}')">X</button>`:''}</span></li>`).join(''):'<li style="color:#8d99ae;justify-content:center">Sin récords aún</li>';
 }
 
-const cv=document.getElementById('c'),ctx=cv.getContext('2d');
-let ver="1.3",tipo="c",pts=0,r=1,t=1,caidos=0,wait=false,drag=false,p0={x:0,y:0},p1={x:0,y:0},bolos=[];
+const cv=document.getElementById('c'), ctx=cv.getContext('2d');
+let ver="1.3", tipo="c", pts=0, r=1, t=1, caidos=0, wait=false, drag=false, p0={x:0,y:0}, p1={x:0,y:0}, bolos=[];
 const cfgs={c:{col:"#16213e",rad:17,f:1,cur:0.0015},p:{col:"#9b2226",rad:20,f:1.35,cur:0.0008},e:{col:"#2a9d8f",rad:15,f:0.9,cur:0.0032}};
 let b={x:175,y:450,r:17,vx:0,vy:0,cur:0,go:false};
 
 function setVer(){
   ver=document.getElementById('ver').value;
-  const sb = document.getElementById('sidebar');
-  const mw = document.getElementById('main-wrap');
-  const home = document.getElementById('home-screen');
-  const game = document.getElementById('game-screen');
-  const btnBack = document.getElementById('btn-back');
-
-  if(ver === "1.3"){
-    sb.style.display = "flex";
-    mw.style.marginLeft = "54px";
-    home.style.display = "flex";
-    game.style.display = "none";
-    btnBack.style.display = "none";
-  } else if(ver === "1.2"){
-    modoJuego = 'solo';
-    sb.style.display = "flex";
-    sb.classList.add('open');
-    document.getElementById('hamb-icon').innerText = '✕';
-    mw.style.marginLeft = "270px";
-    home.style.display = "none";
-    game.style.display = "flex";
-    btnBack.style.display = "none";
-  } else {
-    modoJuego = 'solo';
-    sb.style.display = "none";
-    mw.style.marginLeft = "0px";
-    home.style.display = "none";
-    game.style.display = "flex";
-    btnBack.style.display = "none";
-  }
-
-  document.getElementById('v11').style.display = ver==="1.0" ? "none" : "flex";
-  const txt={"1.0":"v1.0: Clásica.","1.1":"v1.1: Bolas y táctil.","1.2":"v1.2: Perfil único con contraseña y Ranking.","1.3":"v1.3: Modo Solitario, Duelos contra IA y sin reinicio a medias."};
-  document.getElementById('notas').innerText=txt[ver];
-  if(ver==="1.0")tipo="c";
-  resetAll();
+  const sb=document.getElementById('sidebar'), mw=document.getElementById('main-wrap');
+  const home=document.getElementById('home-screen'), game=document.getElementById('game-screen'), btnBack=document.getElementById('btn-back');
+  if(ver==="1.3"){sb.style.display="flex";mw.style.marginLeft="54px";home.style.display="flex";game.style.display="none";btnBack.style.display="none"}
+  else if(ver==="1.2"){modoJuego='solo';sb.style.display="flex";sb.classList.add('open');document.getElementById('hamb-icon').innerText='✕';mw.style.marginLeft="270px";home.style.display="none";game.style.display="flex";btnBack.style.display="none"}
+  else{modoJuego='solo';sb.style.display="none";mw.style.marginLeft="0px";home.style.display="none";game.style.display="flex";btnBack.style.display="none"}
+  document.getElementById('v11').style.display=ver==="1.0"?"none":"flex";
+  if(ver==="1.0")tipo="c"; resetAll();
 }
 
-function setBola(k,el){if(!b.go && !turnoIA){tipo=k;document.querySelectorAll('.b-btn').forEach(x=>x.classList.remove('on'));el.classList.add('on');resetBola()}}
+function setBola(k,el){if(!b.go&&!turnoIA){tipo=k;document.querySelectorAll('.b-btn').forEach(x=>x.classList.remove('on'));el.classList.add('on');resetBola()}}
 function initBolos(){bolos=[];[{y:140,n:1},{y:112,n:2},{y:84,n:3},{y:56,n:4}].forEach(f=>{let sx=175-((f.n-1)*34)/2;for(let i=0;i<f.n;i++)bolos.push({x:sx+i*34,y:f.y,r:10,vx:0,vy:0,out:false})})}
 function resetBola(){let c=cfgs[tipo];b={x:175,y:450,r:c.rad,vx:0,vy:0,cur:0,go:false};wait=false}
-
-function resetAll(){
-  pts=0; ptsIA=0; r=1; t=1; caidos=0; turnoIA=false;
-  document.getElementById('btn-replay').style.display = (ver === "1.3") ? "none" : "inline-block";
-  updTurnoUI(); updUI(); initBolos(); resetBola();
-  document.getElementById('msg').innerText="Arrastra hacia arriba para lanzar.";
-}
-
-function updTurnoUI(){
-  const bnr = document.getElementById('turno-banner');
-  if(modoJuego !== 'ia') return;
-  bnr.innerText = turnoIA ? `🤖 Turno de IA (${difIA.toUpperCase()})` : "🎯 Tu turno";
-  bnr.style.borderColor = turnoIA ? "#e94560" : "#2a9d8f";
-}
-
-function updUI(){
-  document.getElementById('r').innerText=r<=5?r:5;
-  document.getElementById('t').innerText=t;
-  document.getElementById('p').innerText=pts;
-  document.getElementById('p-ia').innerText=ptsIA;
-}
-
+function resetAll(){pts=0;ptsIA=0;r=1;t=1;caidos=0;turnoIA=false;document.getElementById('btn-replay').style.display=(ver==="1.3")?"none":"inline-block";updTurnoUI();updUI();initBolos();resetBola();document.getElementById('msg').innerText="Arrastra hacia arriba para lanzar."}
+function updTurnoUI(){const bnr=document.getElementById('turno-banner');if(modoJuego==='ia'){bnr.innerText=turnoIA?`🤖 IA (${difIA.toUpperCase()})`:"🎯 Tu turno";bnr.style.borderColor=turnoIA?"#e94560":"#2a9d8f"}}
+function updUI(){document.getElementById('r').innerText=r<=5?r:5;document.getElementById('t').innerText=t;document.getElementById('p').innerText=pts;document.getElementById('p-ia').innerText=ptsIA}
 function getPos(e){let rc=cv.getBoundingClientRect(),cx=e.touches?e.touches[0].clientX:e.clientX,cy=e.touches?e.touches[0].clientY:e.clientY;return{x:cx-rc.left,y:cy-rc.top}}
 function start(e){if(!b.go&&!wait&&r<=5&&!turnoIA){p0=p1=getPos(e);drag=true}}
 function move(e){if(drag)p1=getPos(e)}
@@ -383,25 +301,17 @@ cv.onmousedown=start;cv.onmousemove=move;cv.onmouseup=end;
 cv.ontouchstart=e=>{if(ver!=="1.0")start(e)};cv.ontouchmove=e=>{if(ver!=="1.0")move(e)};cv.ontouchend=()=>{if(ver!=="1.0")end()};
 
 function disparoIA(){
-  if(!turnoIA || r > 5) return;
-  let cfg = cfgs[tipo];
-  // Apuntar al bolo que siga en pie o al hueco (pocket)
-  let objetivoX = 183; // Pocket ideal para strike
-  if(t === 2 && bolos.length > 0) objetivoX = bolos[0].x;
-
-  let error = 0;
-  if(difIA === 'facil') error = (Math.random() - 0.5) * 95;
-  else if(difIA === 'medio') error = (Math.random() - 0.5) * 45;
-  else if(difIA === 'dificil') error = (Math.random() - 0.5) * 16;
-  else if(difIA === 'imposible') error = (Math.random() - 0.5) * 2.5; // Casi perfección absoluta
-
-  let targetX = objetivoX + error;
-  let frames = 22;
-  b.go = true;
-  b.vy = -16.5;
-  let curvaIA = difIA === 'imposible' ? -0.04 : (Math.random() - 0.5) * 0.03;
-  b.cur = curvaIA;
-  b.vx = ((targetX - b.x) / frames) - (0.5 * curvaIA * frames);
+  if(!turnoIA||r>5)return;
+  let objX=183, objY=140;
+  if(t===2&&bolos.length>0){objX=bolos[0].x;objY=bolos[0].y}
+  let err=0, cur=0;
+  if(difIA==='facil'){err=(Math.random()-0.5)*150;cur=(Math.random()-0.5)*0.08}
+  else if(difIA==='medio'){err=(Math.random()-0.5)*65;cur=(Math.random()-0.5)*0.03}
+  else if(difIA==='dificil'){err=(Math.random()-0.5)*18;cur=-0.015}
+  else{err=0;cur=-0.025} // Ni a palo le ganas: tiro perfecto calculado
+  let targetX=objX+err, vy=-17, frames=(objY-450)/vy;
+  b.go=true; b.vy=vy; b.cur=cur;
+  b.vx=((targetX-b.x)/frames)-(0.5*cur*frames);
 }
 
 function loop(){
@@ -434,54 +344,35 @@ function loop(){
 
 function turno(){
   let m=document.getElementById('msg');
-  if(!turnoIA) pts+=caidos; else ptsIA+=caidos;
-
+  if(!turnoIA)pts+=caidos; else ptsIA+=caidos;
   if(t===1&&caidos===10){
-    m.innerText = turnoIA ? "🤖 IA hizo ¡STRIKE! +5" : "🔥 ¡STRIKE! +5";
-    if(!turnoIA){
-      pts+=5;
-      if((ver==="1.3"||ver==="1.2")&&actUser&&db[actUser]){db[actUser].st++;saveDB()}
-    } else ptsIA+=5;
-    finTurnoJugador();
-  } else if(t===1){
-    m.innerText = (turnoIA ? "🤖 IA derribó " : "Derribaste ") + caidos;
-    bolos=bolos.filter(x=>!x.out); caidos=0; t=2; resetBola();
-    if(turnoIA) setTimeout(disparoIA, 1100);
-  } else {
-    if(bolos.length===caidos){
-      m.innerText = turnoIA ? "🤖 IA hizo ¡SPARE! +2" : "⚡ ¡SPARE! +2";
-      if(!turnoIA) pts+=2; else ptsIA+=2;
-    } else m.innerText = (turnoIA ? "Fin turno IA - Ronda " : "Fin tu turno - Ronda ") + r;
-    finTurnoJugador();
+    m.innerText=turnoIA?"🤖 IA hizo ¡STRIKE! +5":"🔥 ¡STRIKE! +5";
+    if(!turnoIA){pts+=5;if((ver==="1.3"||ver==="1.2")&&actUser&&db[actUser]){db[actUser].st++;saveDB()}}else ptsIA+=5;
+    finTurno();
+  }else if(t===1){
+    m.innerText=(turnoIA?"🤖 IA derribó ":"Derribaste ")+caidos;
+    bolos=bolos.filter(x=>!x.out);caidos=0;t=2;resetBola();
+    if(turnoIA)setTimeout(disparoIA,1100);
+  }else{
+    if(bolos.length===caidos){m.innerText=turnoIA?"🤖 IA hizo ¡SPARE! +2":"⚡ ¡SPARE! +2";if(!turnoIA)pts+=2;else ptsIA+=2}
+    else m.innerText=(turnoIA?"Fin turno IA - Ronda ":"Fin tu turno - Ronda ")+r;
+    finTurno();
   }
   updUI();
 }
 
-function finTurnoJugador(){
-  if(modoJuego === 'ia' && !turnoIA){
-    turnoIA = true;
-    t = 1; caidos = 0;
-    updTurnoUI();
-    initBolos(); resetBola();
-    setTimeout(disparoIA, 1200);
-  } else {
-    turnoIA = false;
-    updTurnoUI();
-    nextR();
-  }
+function finTurno(){
+  if(modoJuego==='ia'&&!turnoIA){turnoIA=true;t=1;caidos=0;updTurnoUI();initBolos();resetBola();setTimeout(disparoIA,1200)}
+  else{turnoIA=false;updTurnoUI();nextR()}
 }
 
 function nextR(){
   if(r>=5){
-    let res = "🏆 Final: " + pts + " pts";
-    if(modoJuego === 'ia'){
-      if(pts > ptsIA) res = `🎉 ¡GANASTE! (${pts} a ${ptsIA})`;
-      else if(pts < ptsIA) res = `🤖 Ganó la IA (${ptsIA} a ${pts})`;
-      else res = `🤝 ¡EMPATE! (${pts} a ${ptsIA})`;
-    }
-    document.getElementById('msg').innerText = res;
-    document.getElementById('btn-replay').style.display = "inline-block";
-    r=6; updUI();
+    let res="🏆 Final: "+pts+" pts";
+    if(modoJuego==='ia')res=pts>ptsIA?`🎉 ¡GANASTE! (${pts} a ${ptsIA})`:pts<ptsIA?`🤖 Ganó la IA (${ptsIA} a ${pts})`:`🤝 ¡EMPATE! (${pts} a ${ptsIA})`;
+    document.getElementById('msg').innerText=res;
+    document.getElementById('btn-replay').style.display="inline-block";
+    r=6;updUI();
     if((ver==="1.3"||ver==="1.2")&&actUser&&db[actUser]){
       let j=db[actUser];j.pj++;j.tot+=pts;if(pts>j.rc)j.rc=pts;saveDB();updProf();
     }
@@ -493,6 +384,7 @@ updProf();initBolos();loop();
 </script>
 </body>
 </html>
+
 
 
 
